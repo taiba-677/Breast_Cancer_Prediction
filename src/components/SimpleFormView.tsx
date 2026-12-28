@@ -348,7 +348,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
               type="button"
               disabled={stepIndex === 0}
               onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-              className="btn-secondary inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3.5 py-2.5 sm:py-2 text-xs font-medium cursor-pointer"
+              className="btn-primary inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back
