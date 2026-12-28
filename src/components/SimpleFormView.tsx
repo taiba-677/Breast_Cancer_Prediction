@@ -343,23 +343,23 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           </div>
 
           {/* Step Footer Navigation */}
-          <div className="px-5 sm:px-6 py-4 bg-[#F7F9FC] border-t border-[#E5E9F0] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 bg-[#F7F9FC] border-t border-[#E5E9F0] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
             <button
               type="button"
               disabled={stepIndex === 0}
               onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-              className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium cursor-pointer"
+              className="btn-secondary inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3.5 py-2.5 sm:py-2 text-xs font-medium cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back
             </button>
 
-            <div className="flex flex-wrap items-center gap-2.5 ml-auto">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:ml-auto w-full sm:w-auto">
               {stepIndex < 2 && (
                 <button
                   type="button"
                   onClick={() => setStepIndex((prev) => Math.min(2, prev + 1))}
-                  className="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium cursor-pointer"
+                  className="btn-primary inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-4 py-2.5 sm:py-2 text-sm font-semibold cursor-pointer"
                 >
                   Next: {stepIndex === 0 ? 'Std Error' : 'Worst'}
                   <ArrowRight className="w-4 h-4" />
@@ -371,7 +371,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                   type="button"
                   disabled={isPredicting || filledCount !== 30}
                   onClick={() => void handleSubmit()}
-                  className="btn-primary inline-flex items-center justify-center gap-2 px-5 py-2 text-sm font-semibold cursor-pointer"
+                  className="btn-primary inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 sm:py-2 text-sm font-semibold cursor-pointer"
                 >
                   {isPredicting ? (
                     <>
