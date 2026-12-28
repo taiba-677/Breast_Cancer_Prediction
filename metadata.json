@@ -1,0 +1,6 @@
+{
+  "name": "CellScope — Tumor Classifier Workbench",
+  "description": "Breast tumor classifier dashboard with a 30-feature form, charts, history, and email sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

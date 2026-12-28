@@ -1,0 +1,106 @@
+{
+  "name": "Breast Cancer MCP Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "breast-cancer-7f3a9c2e"
+      },
+      "id": "ab3178aa-3a6d-4192-afb2-50f54ee32f15",
+      "name": "MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "58982aac-e153-413e-9bff-288354dfbd59"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Predict Benign or Malignant from all 30 tumor measurements. Educational only.",
+        "method": "POST",
+        "baseUrl": "https://entrepreneur-historical-proposition-forwarding.trycloudflare.com",
+        "path": "/predict",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ features: $fromAI('features', 'Object with all 30 feature names and numeric values', 'json') }) }}",
+        "options": {}
+      },
+      "id": "874e0039-c2a6-4528-ab55-c93f01005929",
+      "name": "predict",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.6,
+      "position": [
+        80,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Email a prediction result to the user. Call only after 'predict', and only with an email address the user gave. Include the predicted class and any probability returned by 'predict'. Do not invent values.",
+        "sendTo": "={{ $fromAI('email', 'Email address provided by the user', 'string') }}",
+        "subject": "Breast Cancer Prediction Result (Educational Only)",
+        "emailType": "text",
+        "message": "={{ $fromAI('result', 'Prediction result returned by the predict tool, in plain text', 'string') + '\\n\\nEducational use only. This is not a medical diagnosis. Please consult a doctor.' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8984a3e3-1ee6-4abb-8199-ca655cafd172",
+      "name": "send_result_email",
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        224
+      ],
+      "webhookId": "0cf3738d-683a-477a-9d01-d2b0ff60fb28",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hVFDyUcv7ErnH3uK",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "predict": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send_result_email": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "42178c4b-9320-4772-a77d-b42f44049173",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "831f3ac1b750a6537d4d7c814adf46243fde23132ef59942e32f2cc1515443cf"
+  },
+  "nodeGroups": [],
+  "id": "sXg67e6VR0gJ9md9",
+  "tags": []
+}

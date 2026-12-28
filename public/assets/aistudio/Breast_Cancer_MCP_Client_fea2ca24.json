@@ -1,0 +1,151 @@
+{
+  "name": "Breast Cancer MCP Client",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.chatInput }}",
+        "options": {
+          "systemMessage": "You help test an educational breast tumor classifier. Use the predict tool only when you have all 30 feature values from the user (mean, se and worst of radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry, fractal_dimension, named like radius_mean or \"concave points_worst\"). If the user gives 30 numbers without names, use that order: the 10 means, then the 10 se, then the 10 worst. Never invent or guess values; ask for missing ones. Report the tool result and say it is not a medical diagnosis."
+        }
+      },
+      "id": "7540106e-80c4-428b-bbdd-7917bcbbc9db",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "01388a48-0712-496f-aa2f-e599793b35c7",
+      "name": "Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        336
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "RVXQH6l2zrM2U6Vq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Chat Webhook').item.json.body.sessionId }}",
+        "contextWindowLength": 50
+      },
+      "id": "71e2ef59-73c5-45fb-9b9a-6d858395f3f9",
+      "name": "Chat Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://ghkd.app.n8n.cloud/mcp/breast-cancer-7f3a9c2e",
+        "options": {}
+      },
+      "id": "84863aca-2dd8-4e9a-9d09-5f115053152e",
+      "name": "MCP Client",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "breast-cancer-chat",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "7436ced1-ce02-4970-863e-57394b366f6a",
+      "name": "Chat Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "83bd14c0-8e67-438a-acd4-f679aee14294"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "95ddcb5d-c9dc-4816-8798-d9d4a3b280e0",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp",
+    "instanceId": "831f3ac1b750a6537d4d7c814adf46243fde23132ef59942e32f2cc1515443cf"
+  },
+  "nodeGroups": [],
+  "id": "ZpRN6queQfd3TH6Y",
+  "tags": []
+}
