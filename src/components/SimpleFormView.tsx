@@ -292,7 +292,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
                       <label
                         htmlFor={`field-${spec.key}`}
-                        className="text-sm font-semibold text-[#EA580C]"
+                        className="text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer"
                       >
                         {spec.shortLabel}
                       </label>
