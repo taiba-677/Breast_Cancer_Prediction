@@ -247,7 +247,7 @@ export default function App() {
               e.preventDefault();
               setActiveView('form');
             }}
-            className="hidden min-[350px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#111827] whitespace-nowrap shrink-0 hover:text-[#1649E8] transition-colors"
+            className="hidden min-[350px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#1649E8] whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
           >
             CellScope
           </a>

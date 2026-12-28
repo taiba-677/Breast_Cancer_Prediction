@@ -136,7 +136,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
       {/* Clean Hero Prompt */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827] [text-wrap:balance]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1649E8] [text-wrap:balance]">
             Enter your tumor measurements
           </h1>
         </div>
