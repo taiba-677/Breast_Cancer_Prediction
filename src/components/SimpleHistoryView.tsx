@@ -321,7 +321,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                             {isEmailing ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
                             ) : (
-                              'Send Result'
+                              'Send'
                             )}
                           </button>
                           <button
@@ -454,7 +454,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                                 {isEmailing ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                 ) : (
-                                  'Send Result'
+                                  'Send'
                                 )}
                               </button>
                               <button
@@ -725,15 +725,15 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
                           <tr className="border-b border-[#E5E9F0] text-xs font-semibold text-[#7A8493]">
-                            <th className="py-2.5 pr-4">Feature</th>
-                            <th className="py-2.5 px-3 text-center">Sample</th>
-                            <th className="py-2.5 px-3 text-center hidden sm:table-cell">
+                            <th className="py-2.5 pr-4 pl-3 whitespace-nowrap">Feature</th>
+                            <th className="py-2.5 px-3 text-center whitespace-nowrap">Sample</th>
+                            <th className="py-2.5 px-3 text-center whitespace-nowrap">
                               Benign Avg
                             </th>
-                            <th className="py-2.5 px-3 text-center hidden sm:table-cell">
+                            <th className="py-2.5 px-3 text-center whitespace-nowrap">
                               Malignant Avg
                             </th>
-                            <th className="py-2.5 pl-3 text-center hidden sm:table-cell">
+                            <th className="py-2.5 pl-3 pr-3 text-center whitespace-nowrap">
                               Closest
                             </th>
                           </tr>
@@ -752,22 +752,22 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                                       key={spec.key}
                                       className="hover:bg-[#F7F9FC] transition-colors"
                                     >
-                                      <td className="py-2 pr-4 pl-3 font-sans font-medium text-[#111827]">
+                                      <td className="py-2 pr-4 pl-3 font-sans font-medium text-[#111827] whitespace-nowrap">
                                         {spec.shortLabel}{' '}
                                         <span className="text-[10px] font-mono font-normal text-[#9AA5B5]">
                                           ({spec.unit})
                                         </span>
                                       </td>
-                                      <td className="py-2 px-3 text-center font-semibold text-[#1649E8]">
+                                      <td className="py-2 px-3 text-center font-semibold text-[#1649E8] whitespace-nowrap">
                                         {hasVal ? val.toFixed(spec.decimals) : '—'}
                                       </td>
-                                      <td className="py-2 px-3 text-center text-[#087F75] hidden sm:table-cell">
+                                      <td className="py-2 px-3 text-center text-[#087F75] whitespace-nowrap">
                                         {spec.benignRef.toFixed(spec.decimals)}
                                       </td>
-                                      <td className="py-2 px-3 text-center text-[#C2184B] hidden sm:table-cell">
+                                      <td className="py-2 px-3 text-center text-[#C2184B] whitespace-nowrap">
                                         {spec.malignantRef.toFixed(spec.decimals)}
                                       </td>
-                                      <td className="py-2 pl-3 text-center font-sans text-[11px] font-semibold hidden sm:table-cell">
+                                      <td className="py-2 pl-3 pr-3 text-center font-sans text-[11px] font-semibold whitespace-nowrap">
                                         {closer === 'Benign' ? (
                                           <span className="text-[#059669]">Benign</span>
                                         ) : closer === 'Malignant' ? (
