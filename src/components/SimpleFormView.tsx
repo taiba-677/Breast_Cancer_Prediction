@@ -136,9 +136,12 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
       {/* Clean Hero Prompt */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1649E8] [text-wrap:balance]">
-            Enter your tumor measurements
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1E40AF] [text-wrap:balance]">
+            Enter tumor measurements
           </h1>
+          <p className="mt-1 text-sm text-[#4B5563]">
+            Complete all 30 Wisconsin Diagnostic Breast Cancer (WDBC) features or paste them at once.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -245,10 +248,10 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-xs sm:text-sm font-semibold truncate ${
-                        isActive ? 'text-[#111827]' : 'text-[#7A8493]'
+                        isActive ? 'text-[#1649E8]' : 'text-[#087F75]'
                       }`}
                     >
-                      {idx + 1}. {group.id === 'se' ? 'Std Error' : group.label}
+                      {group.id === 'se' ? 'Std Error' : group.label}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 text-[11px] font-mono tabular-nums shrink-0 ${
@@ -271,7 +274,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           <div className="p-5 sm:p-6">
             <div className="mb-5 pb-4 border-b border-[#E5E9F0] flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
               <div>
-                <h2 className="text-base font-semibold text-[#1649E8]">
+                <h2 className="text-base font-semibold text-[#087F75]">
                   {STEP_COPY[activeGroup.id].title}
                 </h2>
                 <p className="text-xs font-medium text-[#4B5563] mt-0.5">
@@ -292,7 +295,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
                       <label
                         htmlFor={`field-${spec.key}`}
-                        className="text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                        className="text-sm font-semibold text-[#1E40AF] hover:text-[#1649E8] transition-colors cursor-pointer"
                       >
                         {spec.shortLabel}
                       </label>
@@ -389,10 +392,10 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           {/* Progress & Result Card */}
           <section className="surface-card p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#111827]">
+              <h2 className="text-sm font-semibold text-[#087F75]">
                 {latestPrediction ? 'Prediction Result' : 'Your Progress'}
               </h2>
-              <span className="text-xs font-mono text-[#7A8493] tabular-nums">
+              <span className="text-xs font-mono font-semibold text-[#1649E8] tabular-nums">
                 {filledCount}/30
               </span>
             </div>

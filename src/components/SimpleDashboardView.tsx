@@ -47,9 +47,12 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
     <div className="space-y-6 animate-settle">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1E40AF]">
             Dashboard
           </h1>
+          <p className="mt-1 text-sm text-[#4B5563]">
+            Overview of saved predictions and active sample feature comparisons.
+          </p>
         </div>
         <button
           type="button"
@@ -108,7 +111,7 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
       {/* Outcomes & Active Mean Features Charts */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-4 surface-card p-5 sm:p-6 flex flex-col">
-          <h2 className="text-base font-semibold text-[#111827]">Outcomes</h2>
+          <h2 className="text-base font-semibold text-[#1E40AF]">Outcomes</h2>
           <p className="text-xs text-[#7A8493] mt-0.5 mb-5">
             Benign vs. Malignant predictions saved in this browser.
           </p>
@@ -133,7 +136,7 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
         <div className="lg:col-span-8 surface-card p-5 sm:p-6 flex flex-col">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-4">
             <div>
-              <h2 className="text-base font-semibold text-[#111827]">Active Mean Features</h2>
+              <h2 className="text-base font-semibold text-[#1E40AF]">Active Mean Features</h2>
               <p className="text-xs text-[#7A8493] mt-0.5">
                 Compared to WDBC benign and malignant reference averages.
               </p>

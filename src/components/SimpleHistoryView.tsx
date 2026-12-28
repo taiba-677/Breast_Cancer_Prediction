@@ -128,10 +128,10 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#1E40AF]">
             History
           </h1>
-          <p className="mt-1 text-sm text-[#7A8493]">
+          <p className="mt-1 text-sm text-[#087F75]">
             {predictions.length} saved prediction{predictions.length === 1 ? '' : 's'} in this browser.
           </p>
         </div>

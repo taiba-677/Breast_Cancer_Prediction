@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, X } from 'lucide-react';
+import { Activity, AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { countFilledFeatures } from './data/wdbc';
 import {
   AppView,
@@ -247,12 +247,20 @@ export default function App() {
               e.preventDefault();
               setActiveView('form');
             }}
-            className="hidden min-[350px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#1649E8] whitespace-nowrap shrink-0 hover:opacity-85 transition-opacity"
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group cursor-pointer"
           >
-            CellScope
+            <span className="w-8 h-8 rounded-lg bg-[#1649E8] flex items-center justify-center text-white shadow-xs group-hover:bg-[#1239B8] transition-colors">
+              <Activity className="w-4 h-4 stroke-[2.25]" />
+            </span>
+            <span className="hidden min-[350px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#111827] group-hover:text-[#1649E8] transition-colors">
+              CellScope
+            </span>
           </a>
 
-          <nav className="flex items-center gap-0.5 sm:gap-2" aria-label="Main navigation">
+          <nav
+            className="flex items-center gap-0.5 sm:gap-1 p-1 bg-[#F1F5F9] border border-[#E5E9F0] rounded-lg"
+            aria-label="Main navigation"
+          >
             {NAV_ITEMS.map((item) => {
               const active = activeView === item.id;
               return (
@@ -260,16 +268,13 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveView(item.id)}
-                  className={`relative px-2 sm:px-3 py-2 text-[13px] sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1649E8] ${
+                  className={`px-2.5 sm:px-4 py-1.5 text-[13px] sm:text-sm rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1649E8]/30 ${
                     active
-                      ? 'text-[#111827] font-semibold'
-                      : 'text-[#7A8493] font-medium hover:text-[#111827]'
+                      ? 'bg-white text-[#1649E8] font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.06)]'
+                      : 'text-[#334155] font-medium hover:text-[#111827]'
                   }`}
                 >
                   {item.label}
-                  {active && (
-                    <span className="absolute left-2 right-2 sm:left-3 sm:right-3 -bottom-[10px] sm:-bottom-[14px] h-[2px] bg-[#1649E8] rounded-full" />
-                  )}
                 </button>
               );
             })}
