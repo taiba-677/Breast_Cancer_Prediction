@@ -61,26 +61,26 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
       </div>
 
       {/* 4 Summary Stats */}
-      <section className="surface-card overflow-hidden grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E9F0]">
-        <div className="p-5">
+      <section className="surface-card overflow-hidden grid grid-cols-2 lg:grid-cols-4">
+        <div className="p-4 sm:p-5 min-w-0 border-b border-[#E5E9F0] lg:border-b-0">
           <p className="text-xs text-[#7A8493]">Total Predictions</p>
           <p className="mt-2 text-2xl font-mono font-semibold text-[#111827] tabular-nums">
             {predictions.length}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 min-w-0 border-b border-[#E5E9F0] lg:border-b-0 lg:border-l border-[#E5E9F0]">
           <p className="text-xs text-[#7A8493]">Benign</p>
           <p className="mt-2 text-2xl font-mono font-semibold text-[#15966B] tabular-nums">
             {benignCount}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 min-w-0 lg:border-l border-[#E5E9F0]">
           <p className="text-xs text-[#7A8493]">Malignant</p>
           <p className="mt-2 text-2xl font-mono font-semibold text-[#C2184B] tabular-nums">
             {malignantCount}
           </p>
         </div>
-        <div className="p-5">
+        <div className="p-4 sm:p-5 min-w-0 lg:border-l border-[#E5E9F0]">
           <p className="text-xs text-[#7A8493]">Latest Result</p>
           <p
             className={`mt-2 text-2xl font-bold tracking-tight ${
@@ -184,6 +184,7 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
           </div>
 
           <form onSubmit={handleSendEmail} className="flex flex-col sm:flex-row gap-2 w-full md:w-auto shrink-0">
+              <label htmlFor="dashboard-email" className="sr-only">Recipient email address</label>
             <input
               type="email"
               value={email}
@@ -191,8 +192,9 @@ export const SimpleDashboardView: React.FC<SimpleDashboardViewProps> = ({
                 setEmail(e.target.value);
                 if (emailError) setEmailError(null);
               }}
+              id="dashboard-email"
               placeholder="name@example.com"
-              className="lab-input px-3.5 py-2 text-sm sm:w-64"
+              className="lab-input px-3.5 py-2 text-sm sm:w-64 min-w-0"
             />
             <button
               type="submit"

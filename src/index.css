@@ -166,17 +166,19 @@
 }
 
 .btn-dark {
-  background-color: #111827;
+  background-color: #1649e8;
   color: #ffffff;
   border-radius: 0.5rem;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.14);
+  box-shadow: 0 1px 2px rgba(22, 73, 232, 0.2), 0 3px 8px -2px rgba(22, 73, 232, 0.24);
   transition:
     background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-dark:hover:not(:disabled) {
-  background-color: #1f2937;
+  background-color: #1239b8;
+  box-shadow: 0 2px 6px rgba(22, 73, 232, 0.28), 0 6px 14px -4px rgba(22, 73, 232, 0.26);
 }
 
 .btn-dark:active:not(:disabled) {
@@ -185,7 +187,7 @@
 
 .btn-dark:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.2);
+  box-shadow: 0 0 0 3px rgba(22, 73, 232, 0.28);
 }
 
 .btn-dark:disabled {
@@ -277,5 +279,32 @@ input[type="range"].lab-slider::-moz-range-thumb {
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Phones: comfortable touch targets and no sideways scroll */
+@media (max-width: 640px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .btn-primary,
+  .btn-dark {
+    min-height: 44px;
+  }
+
+  .lab-input {
+    min-height: 44px;
+  }
+
+  input[type="range"].lab-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+  }
+
+  input[type="range"].lab-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
   }
 }

@@ -240,19 +240,19 @@ export default function App() {
     <div className="min-h-screen flex flex-col text-[#111827]">
       {/* Clean 3-Zone Top Navigation Bar */}
       <header className="sticky top-0 z-30 bg-white/92 backdrop-blur-md border-b border-[#E5E9F0] shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
           <a
             href="#form"
             onClick={(e) => {
               e.preventDefault();
               setActiveView('form');
             }}
-            className="text-lg font-bold tracking-[-0.03em] text-[#111827] whitespace-nowrap shrink-0 hover:text-[#1649E8] transition-colors"
+            className="hidden min-[350px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#111827] whitespace-nowrap shrink-0 hover:text-[#1649E8] transition-colors"
           >
             CellScope
           </a>
 
-          <nav className="flex items-center gap-6 sm:gap-8" aria-label="Main navigation">
+          <nav className="flex items-center gap-0.5 sm:gap-2" aria-label="Main navigation">
             {NAV_ITEMS.map((item) => {
               const active = activeView === item.id;
               return (
@@ -260,7 +260,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveView(item.id)}
-                  className={`relative py-2 text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1649E8] ${
+                  className={`relative px-2 sm:px-3 py-2 text-[13px] sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[#1649E8] ${
                     active
                       ? 'text-[#111827] font-semibold'
                       : 'text-[#7A8493] font-medium hover:text-[#111827]'
@@ -268,7 +268,7 @@ export default function App() {
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute left-0 right-0 -bottom-[14px] h-[2px] bg-[#1649E8] rounded-full" />
+                    <span className="absolute left-2 right-2 sm:left-3 sm:right-3 -bottom-[10px] sm:-bottom-[14px] h-[2px] bg-[#1649E8] rounded-full" />
                   )}
                 </button>
               );
@@ -285,7 +285,7 @@ export default function App() {
                 setActiveView('form');
               }
             }}
-            className="btn-primary px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-primary px-3 sm:px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isPredicting ? 'Predicting...' : 'Predict'}
           </button>
@@ -293,11 +293,11 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-6">
+      <main className="flex-1 max-w-6xl w-full min-w-0 mx-auto px-3 sm:px-6 py-5 sm:py-10 space-y-5 sm:space-y-6">
         {notice && (
           <div
             role="status"
-            className={`animate-settle flex items-start justify-between gap-3 px-4 py-3.5 rounded-xl border text-sm shadow-[0_1px_2px_rgba(17,24,39,0.03)] ${
+            className={`animate-settle flex items-start justify-between gap-3 px-4 py-3.5 rounded-xl border text-sm min-w-0 shadow-[0_1px_2px_rgba(17,24,39,0.03)] ${
               notice.type === 'error'
                 ? 'bg-[#C2184B]/[0.05] border-[#C2184B]/25 text-[#881337]'
                 : 'bg-[#15966B]/[0.06] border-[#15966B]/25 text-[#065F46]'

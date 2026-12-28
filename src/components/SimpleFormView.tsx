@@ -136,7 +136,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
       {/* Clean Hero Prompt */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#9A3412] [text-wrap:balance]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#111827] [text-wrap:balance]">
             Enter your tumor measurements
           </h1>
         </div>
@@ -238,7 +238,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                     setStepIndex(idx);
                     setMissingHint(null);
                   }}
-                  className={`relative px-3.5 sm:px-5 py-3.5 text-left transition-colors cursor-pointer ${
+                  className={`relative px-2.5 sm:px-5 py-3.5 text-left transition-colors cursor-pointer ${
                     isActive ? 'bg-white' : 'hover:bg-[#EEF2F7]'
                   }`}
                 >
@@ -271,10 +271,10 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           <div className="p-5 sm:p-6">
             <div className="mb-5 pb-4 border-b border-[#E5E9F0] flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
               <div>
-                <h2 className="text-base font-semibold text-[#087F75]">
+                <h2 className="text-base font-semibold text-[#1649E8]">
                   {STEP_COPY[activeGroup.id].title}
                 </h2>
-                <p className="text-xs font-medium text-[#0F766E] mt-0.5">
+                <p className="text-xs font-medium text-[#4B5563] mt-0.5">
                   {STEP_COPY[activeGroup.id].subtitle}
                 </p>
               </div>
@@ -292,7 +292,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
                     <div className="flex items-baseline justify-between gap-2 mb-1.5">
                       <label
                         htmlFor={`field-${spec.key}`}
-                        className="text-sm font-semibold text-[#6B21A8]"
+                        className="text-sm font-semibold text-[#334155]"
                       >
                         {spec.shortLabel}
                       </label>
@@ -340,7 +340,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           </div>
 
           {/* Step Footer Navigation */}
-          <div className="px-5 sm:px-6 py-4 bg-[#F7F9FC] border-t border-[#E5E9F0] flex items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 bg-[#F7F9FC] border-t border-[#E5E9F0] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               disabled={stepIndex === 0}
@@ -351,12 +351,12 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
               Back
             </button>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5 ml-auto">
               {stepIndex < 2 && (
                 <button
                   type="button"
                   onClick={() => setStepIndex((prev) => Math.min(2, prev + 1))}
-                  className="btn-dark inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium cursor-pointer"
+                  className="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium cursor-pointer"
                 >
                   Next: {stepIndex === 0 ? 'Std Error' : 'Worst'}
                   <ArrowRight className="w-4 h-4" />
@@ -482,7 +482,7 @@ export const SimpleFormView: React.FC<SimpleFormViewProps> = ({
           {/* Email Card */}
           <section className="surface-card p-5 sm:p-6">
             <h2 className="text-sm font-semibold text-[#111827] flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#087F75]" />
+              <Mail className="w-4 h-4 text-[#1649E8]" />
               Email Result
             </h2>
             <p className="mt-1 text-xs text-[#7A8493]">

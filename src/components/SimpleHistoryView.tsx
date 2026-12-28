@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -43,6 +43,21 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
   const [detailsRecord, setDetailsRecord] = useState<PredictionRecord | null>(null);
   const [chartGroup, setChartGroup] = useState<FeatureGroup>('mean');
   const [tableGroup, setTableGroup] = useState<FeatureGroup>('mean');
+
+  // Report dialog: close on Escape and keep the page behind it from scrolling
+  useEffect(() => {
+    if (!detailsRecord) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetailsRecord(null);
+    };
+    window.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [detailsRecord]);
 
   const detailsSummary = useMemo(() => {
     if (!detailsRecord) return null;
@@ -121,7 +136,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={predictions.length === 0}
@@ -149,7 +164,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
 
       {/* Search */}
       {predictions.length > 0 && (
-        <div className="relative w-full sm:max-w-xs">
+        <div className="relative w-full sm:max-w-xs" role="search">
           <Search className="w-3.5 h-3.5 text-[#7A8493] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
@@ -199,11 +214,136 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            {/* Phones: stacked cards so every action stays reachable without sideways scrolling */}
+            <div className="md:hidden divide-y divide-[#E5E9F0]">
+              {paginated.map((rec) => {
+                const prob = getPredictedProbability(rec);
+                const isMalignant = rec.prediction === 'Malignant';
+                return (
+                  <article key={rec.id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-mono font-semibold tabular-nums text-[#111827]">{rec.id}</p>
+                        <p className="mt-0.5 text-xs font-mono tabular-nums text-[#4B5563]">
+                          {new Date(rec.timestamp).toLocaleString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true,
+                          })}
+                        </p>
+                      </div>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${
+                          isMalignant
+                            ? 'bg-[#C2184B]/[0.08] text-[#C2184B]'
+                            : 'bg-[#15966B]/[0.1] text-[#15966B]'
+                        }`}
+                      >
+                        {rec.prediction}
+                      </span>
+                    </div>
+                    <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs">
+                      <div className="flex gap-1.5">
+                        <dt className="text-[#7A8493]">Probability</dt>
+                        <dd className="font-mono font-semibold text-[#111827] tabular-nums">
+                          {prob !== null ? `${prob.toFixed(2)}%` : '—'}
+                        </dd>
+                      </div>
+                      <div className="flex gap-1.5 min-w-0">
+                        <dt className="text-[#7A8493] shrink-0">Email</dt>
+                        <dd className="text-[#4B5563] truncate">{rec.emailedTo || '—'}</dd>
+                      </div>
+                    </dl>
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDetailsRecord(rec);
+                          setChartGroup('mean');
+                          setTableGroup('mean');
+                        }}
+                        className="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        Report
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailRowId(emailRowId === rec.id ? null : rec.id);
+                          setEmailInput(rec.emailedTo || '');
+                          setEmailError(null);
+                        }}
+                        className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium cursor-pointer"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        Email
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onDeleteRecord(rec.id);
+                          if (detailsRecord?.id === rec.id) setDetailsRecord(null);
+                        }}
+                        aria-label={`Delete ${rec.id}`}
+                        className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#C2184B] rounded-lg hover:bg-[#C2184B]/[0.06] cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                    {emailRowId === rec.id && (
+                      <form
+                        onSubmit={(e) => handleRowEmailSubmit(e, rec)}
+                        className="space-y-2 rounded-lg border border-[#E5E9F0] bg-[#F7F9FC] p-3"
+                      >
+                        <input
+                          type="email"
+                          value={emailInput}
+                          onChange={(e) => {
+                            setEmailInput(e.target.value);
+                            if (emailError) setEmailError(null);
+                          }}
+                          placeholder="name@example.com"
+                          aria-label="Recipient email address"
+                          className="lab-input px-3 py-2 text-sm"
+                        />
+                        {emailError && <p className="text-xs text-[#C2184B]">{emailError}</p>}
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="submit"
+                            disabled={isEmailing}
+                            className="btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold cursor-pointer"
+                          >
+                            {isEmailing ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              'Send Result'
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setEmailRowId(null)}
+                            className="text-xs text-[#7A8493] hover:text-[#111827] cursor-pointer px-2 py-2"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F7F9FC] border-b border-[#E5E9F0] text-[13px] font-semibold tracking-[-0.01em] text-[#C2410C]">
-                    <th className="py-3.5 px-4">Prediction ID</th>
+                  <tr className="bg-[#F7F9FC] border-b border-[#E5E9F0] text-xs font-semibold uppercase tracking-[0.04em] text-[#7A8493]">
+                    <th className="py-3 px-4">Prediction ID</th>
                     <th className="py-3.5 px-4">Date &amp; Time</th>
                     <th className="py-3.5 px-4">Prediction</th>
                     <th className="py-3.5 px-4 text-right">Probability</th>
@@ -250,7 +390,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                           {rec.emailedTo || '—'}
                         </td>
                         <td className="py-3 px-4 text-center whitespace-nowrap">
-                          <div className="inline-flex items-center gap-3 text-xs">
+                          <div className="inline-flex items-center gap-2 text-xs">
                             <button
                               type="button"
                               onClick={() => {
@@ -258,10 +398,10 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                                 setChartGroup('mean');
                                 setTableGroup('mean');
                               }}
-                              className="inline-flex items-center gap-1 text-[#111827] hover:text-[#1649E8] font-medium cursor-pointer"
+                              className="btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              Details
+                              Report
                             </button>
                             <button
                               type="button"
@@ -282,7 +422,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                                 if (detailsRecord?.id === rec.id) setDetailsRecord(null);
                               }}
                               aria-label="Delete record"
-                              className="text-[#9AA5B5] hover:text-[#C2184B] cursor-pointer"
+                              className="p-1.5 text-[#9AA5B5] hover:text-[#C2184B] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -339,7 +479,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="px-4 py-3 bg-[#F7F9FC] border-t border-[#E5E9F0] flex items-center justify-between gap-3 text-xs">
+              <div className="px-4 py-3 bg-[#F7F9FC] border-t border-[#E5E9F0] flex flex-wrap items-center justify-between gap-3 text-xs">
                 <p className="text-[#7A8493] font-mono tabular-nums">
                   Showing {(safePage - 1) * PAGE_SIZE + 1}–
                   {Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length}
@@ -388,21 +528,21 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
 
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#111827]/45 backdrop-blur-[3px]"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#111827]/45 backdrop-blur-[3px]"
             role="dialog"
             aria-modal="true"
             aria-labelledby="details-modal-title"
             onClick={() => setDetailsRecord(null)}
           >
             <div
-              className="animate-settle w-full max-w-4xl max-h-[90vh] flex flex-col bg-white rounded-2xl border border-[#E5E9F0] shadow-[0_28px_64px_-16px_rgba(17,24,39,0.28)] overflow-hidden"
+              className="animate-settle w-full max-w-4xl max-h-[92vh] sm:max-h-[90vh] flex flex-col bg-white rounded-t-2xl sm:rounded-2xl border border-[#E5E9F0] shadow-[0_28px_64px_-16px_rgba(17,24,39,0.28)] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Top Outcome Accent Stripe */}
               <div className="h-1 w-full shrink-0" style={{ backgroundColor: accentColor }} />
 
               {/* Clean Report Header */}
-              <div className="px-6 sm:px-8 py-5 border-b border-[#E5E9F0] flex items-center justify-between gap-4 shrink-0">
+              <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-[#E5E9F0] flex items-center justify-between gap-4 shrink-0">
                 <div className="min-w-0">
                   <h2
                     id="details-modal-title"
@@ -432,10 +572,10 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
               </div>
 
               {/* Scrollable Report Body */}
-              <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-7">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-8 py-5 sm:py-6 space-y-6 sm:space-y-7">
                 {/* Executive Summary Strip (unboxed, clean dividers) */}
                 <section
-                  className={`rounded-xl px-5 py-5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6 ${
+                  className={`rounded-xl px-4 py-4 sm:px-6 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 ${
                     isMalignant
                       ? 'bg-[#C2184B]/[0.045]'
                       : isBenign
@@ -482,7 +622,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                   </div>
 
                   {detailsSummary && detailsSummary.total > 0 && (
-                    <div className="grid grid-cols-3 gap-5 sm:gap-7 md:pl-7 md:border-l md:border-black/[0.08] shrink-0">
+                    <div className="grid grid-cols-3 gap-3 sm:gap-7 md:pl-7 md:border-l md:border-black/[0.08] shrink-0">
                       <div>
                         <p className="text-[11px] text-[#7A8493]">Features</p>
                         <p className="mt-1 text-xl font-mono font-semibold text-[#111827] tabular-nums">
@@ -518,7 +658,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                       </p>
                     </div>
                     <div
-                      className="inline-flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg self-start sm:self-auto shrink-0"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg self-start shrink-0"
                       role="group"
                       aria-label="Feature group selector"
                     >
@@ -584,7 +724,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                     <div className="border-t border-[#E5E9F0] overflow-x-auto">
                       <table className="w-full text-left text-xs border-collapse">
                         <thead>
-                          <tr className="border-b border-[#E5E9F0] text-xs font-semibold text-[#C2410C]">
+                          <tr className="border-b border-[#E5E9F0] text-xs font-semibold text-[#7A8493]">
                             <th className="py-2.5 pr-4">Feature</th>
                             <th className="py-2.5 px-3 text-center">Sample</th>
                             <th className="py-2.5 px-3 text-center hidden sm:table-cell">
@@ -677,7 +817,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
               </div>
 
               {/* Minimal Footer */}
-              <div className="px-6 sm:px-8 py-4 border-t border-[#E5E9F0] flex items-center justify-between gap-3 shrink-0 bg-white">
+              <div className="px-4 sm:px-8 py-3.5 sm:py-4 border-t border-[#E5E9F0] flex items-center justify-between gap-3 shrink-0 bg-white">
                 {detailsRecord.emailedTo ? (
                   <span className="text-xs text-[#7A8493] truncate">
                     Emailed to {detailsRecord.emailedTo}
@@ -688,7 +828,7 @@ export const SimpleHistoryView: React.FC<SimpleHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDetailsRecord(null)}
-                  className="btn-secondary px-4 py-2 text-xs font-medium cursor-pointer ml-auto"
+                  className="btn-primary px-5 py-2 text-xs font-semibold cursor-pointer ml-auto"
                 >
                   Close
                 </button>
