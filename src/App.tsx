@@ -252,7 +252,7 @@ export default function App() {
             <span className="w-8 h-8 rounded-lg bg-[#1649E8] flex items-center justify-center text-white shadow-xs group-hover:bg-[#1239B8] transition-colors">
               <Activity className="w-4 h-4 stroke-[2.25]" />
             </span>
-            <span className="hidden min-[480px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#111827] group-hover:text-[#1649E8] transition-colors">
+            <span className="hidden min-[480px]:block text-base sm:text-lg font-bold tracking-[-0.03em] text-[#1649E8] group-hover:text-[#1239B8] transition-colors">
               CellScope
             </span>
           </a>
