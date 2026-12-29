@@ -4,7 +4,7 @@
 
 # CellScope: Breast Cancer Prediction System
 
-**CellScope** is an AI-powered machine learning web application that classifies breast tumors as **Benign** or **Malignant** using 30 tumor-related input features. Built with React, TypeScript, FastAPI, and Scikit-learn (Logistic Regression), it provides real-time predictions, an interactive dashboard, prediction history, email sharing, and n8n + MCP workflow automation.
+**CellScope** is an AI-powered machine learning web application that classifies breast tumors as **Benign** or **Malignant** using 30 tumor-related input features demonstrating the practical application of AI in healthcare. Built with React, TypeScript, FastAPI, and Scikit-learn uses Logistic Regression model to provide real-time predictions, an interactive dashboard, prediction history, email sharing, and n8n + MCP workflow automation.
 
 🔗 **Live Demo:** [CellScope – Breast Cancer Prediction](https://breast-cancer-prediction-system-phi.vercel.app/)
 
